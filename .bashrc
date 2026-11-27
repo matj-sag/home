@@ -66,6 +66,21 @@ if [ "$PS1" ]; then
 
 	 export SVN_EDITOR=vim
 
+	_ai_cmd() {
+		[ -n "$READLINE_LINE" ] || return
+		local out
+		out=$(claude -p --model haiku "Reply with one bash command line and nothing else: no explanation, no code fences. Task: $READLINE_LINE" | sed -e '/^```/d' -e 's/^`\(.*\)`$/\1/')
+		[ -n "$out" ] || return
+		READLINE_LINE=$out
+		READLINE_POINT=${#out}
+	}
+	,() {
+		local cmd
+		cmd=$(claude -p --model haiku "Reply with one bash command line and nothing else: no explanation, no markdown. Task: $*" | sed -e '/^```/d' -e 's/^`\(.*\)`$/\1/') || return
+		read -e -r -i "$cmd" -p '> ' cmd && history -s "$cmd" && eval "$cmd"
+	}
+	bind -x '"\C-o": _ai_cmd'
+
 	function addup()
 	{
 		cat | sed '1s/^/8k /;2,$s/$/ +/;$s/$/ p/' | dc

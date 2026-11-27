@@ -25,6 +25,7 @@
 	directory = /etc/bind
 	directory = /work/jato/apama-cep
 	directory = /apama_build/br/develop
+	directory = /work/shahid/apama-in-c8y
 [branch]
    autoSetupMerge = always
 [credential "https://github.com"]
